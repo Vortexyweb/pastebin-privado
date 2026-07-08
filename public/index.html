@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Pastebin Privado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #eee;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            color: #fff;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00d9ff;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .option-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #00d9ff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #00d9ff;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            color: #1a1a2e;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-url {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .result-url input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        .paste-view {
+            display: none;
+        }
+
+        .paste-view.show {
+            display: block;
+        }
+
+        .paste-content {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 15px;
+        }
+
+        .burn-notice {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .error {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Pastebin Privado</h1>
+            <p class="subtitle">Private, encrypted pastes with self-destruct options</p>
+        </header>
+
+        <div class="card" id="create-section">
+            <div class="form-group">
+                <label for="content">📝 Paste Content</label>
+                <textarea id="content" placeholder="Enter your text here..."></textarea>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <label for="expiration">⏰ Expiration</label>
+                    <select id="expiration">
+                        <option value="">Never</option>
+                        <option value="5m">5 minutes</option>
+                        <option value="30m">30 minutes</option>
+                        <option value="1h">1 hour</option>
+                        <option value="24h">24 hours</option>
+                        <option value="7d">7 days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="burn-after-reading">
+                <label for="burn-after-reading">🔥 Burn after reading (self-destructs after first view)</label>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="createPaste()">🔒 Create Private Paste</button>
+            </div>
+
+            <div class="result" id="result">
+                <strong>✅ Paste created successfully!</strong>
+                <div class="result-url">
+                    <input type="text" id="paste-url" readonly>
+                    <button class="btn btn-secondary" onclick="copyUrl()">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card paste-view" id="paste-view">
+            <h2 style="margin-bottom: 15px;">📖 View Paste</h2>
+            <div class="paste-content" id="paste-content"></div>
+            <div class="burn-notice" id="burn-notice" style="display: none;">
+                🔥 This paste has been destroyed after reading.
+            </div>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        async function createPaste() {
+            const content = document.getElementById('content').value;
+            const expiresIn = document.getElementById('expiration').value;
+            const burnAfterReading = document.getElementById('burn-after-reading').checked;
+
+            if (!content.trim()) {
+                showError('Please enter some content');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/paste`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content, expiresIn, burnAfterReading })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('paste-url').value = `${API_BASE}/paste/${data.id}`;
+                    document.getElementById('result').classList.add('show');
+                    hideError();
+                } else {
+                    showError(data.error || 'Failed to create paste');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            }
+        }
+
+        async function loadPaste(id) {
+            try {
+                const response = await fetch(`${API_BASE}/api/paste/${id}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('paste-content').textContent = data.content;
+                    document.getElementById('paste-view').classList.add('show');
+
+                    if (data.burnAfterReading) {
+                        document.getElementById('burn-notice').style.display = 'block';
+                    }
+                } else {
+                    showError(data.error || 'Paste not found');
+                }
+            } catch (error) {
+                showError('Failed to load paste');
+            }
+        }
+
+        function copyUrl() {
+            const urlInput = document.getElementById('paste-url');
+            urlInput.select();
+            document.execCommand('copy');
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('error');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+
+        const pathParts = window.location.pathname.split('/');
+        if (pathParts[1] === 'paste' && pathParts[2]) {
+            loadPaste(pathParts[2]);
+        }
+    </script>
+</body>
+</html>

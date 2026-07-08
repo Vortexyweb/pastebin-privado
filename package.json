@@ -1,0 +1,18 @@
+{
+  "name": "pastebin-privado",
+  "version": "1.0.0",
+  "description": "Private pastebin with encryption, expiration, and burn-after-reading",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["pastebin", "encryption", "privacy", "express"],
+  "author": "Nyox",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "crypto-js": "^4.1.1",
+    "uuid": "^9.0.0",
+    "chalk": "^4.1.2"
+  }
+}
